@@ -18,7 +18,8 @@ bootstrap_endid(
   num_epochs = 1000,
   lr = 0.001,
   silent = TRUE,
-  num_cores = 1
+  num_cores = 1,
+  indices = NULL
 )
 }
 \arguments{
@@ -39,6 +40,8 @@ bootstrap_endid(
 \item{noise_dim, hidden_dim, num_layer, num_epochs, lr, silent}{Engression parameters.}
 
 \item{num_cores}{Number of cores for parallel execution (default: 1).}
+
+\item{indices}{Optional list of cross-section row indices for each joint panel draw.}
 }
 \value{
 List with: se, ci_lower, ci_upper, att_boot, att_mean,

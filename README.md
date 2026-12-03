@@ -46,6 +46,8 @@ plot(result)
 
 ### Staggered adoption design
 
+The bootstrap resamples units within adoption cohorts, including the never-treated group. Each replicate uses the same copies of a shared control in every eligible comparison. Aggregate inference uses replicates that succeeded in all fitted cohorts.
+
 ```r
 castle <- read.csv(system.file("extdata", "castle.csv", package = "endid"))
 castle$gvar <- castle$effyear

@@ -36,6 +36,14 @@ endid_staggered <- function(data, y, ivar, tvar, gvar,
     stop("No never-treated units found. Use control_group = 'not_yet_treated'.")
   }
 
+  # Draw units within adoption cohorts. A shared unit has the same multiplicity
+  # wherever it is eligible, including not-yet-treated control groups.
+  ids <- unique(data[[ivar]])
+  group <- match(gvals[match(ids, data[[ivar]])], cohorts, nomatch = 0L)
+  strata <- split(seq_along(ids), group)
+  draws <- replicate(nboot, unlist(lapply(strata, function(s) {
+    s[sample.int(length(s), length(s), replace = TRUE)]
+  }), use.names = FALSE), simplify = FALSE)
   cohort_results <- list()
 
   for (g in cohorts) {
@@ -134,6 +142,11 @@ endid_staggered <- function(data, y, ivar, tvar, gvar,
     )
     if (is.null(fit_g)) next
 
+    row_for_unit <- match(ids, cs[[ivar]])
+    indices <- lapply(draws, function(draw) {
+      rows <- row_for_unit[draw]
+      rows[!is.na(rows)]
+    })
     # Bootstrap
     boot_g <- tryCatch(
       bootstrap_endid(
@@ -142,14 +155,14 @@ endid_staggered <- function(data, y, ivar, tvar, gvar,
         noise_dim = noise_dim, hidden_dim = hidden_dim,
         num_layer = num_layer, num_epochs = num_epochs,
         lr = lr, silent = TRUE,
-        num_cores = num_cores
+        num_cores = num_cores, indices = indices
       ),
       error = function(e) {
         warning(sprintf("Cohort %s: bootstrap failed (%s).", g, e$message))
         NULL
       }
     )
-    if (is.null(boot_g)) next
+    if (is.null(boot_g)) stop(sprintf("No bootstrap inference available for fitted cohort %s.", g))
 
     cohort_results[[as.character(g)]] <- list(
       cohort = g,
@@ -212,21 +225,18 @@ aggregate_cohorts <- function(cohort_results, quantiles, nboot) {
   atts <- vapply(cohort_results, function(x) x$att, numeric(1))
   att_overall <- sum(weights * atts)
 
-  # Pool bootstrap draws for ATT
-  # Pad/truncate bootstrap vectors to common length
-  boot_lens <- vapply(cohort_results, function(x) length(x$att_boot), integer(1))
-  B <- min(boot_lens)
-
-  att_boot_overall <- numeric(B)
-  qte_boot_overall <- matrix(0, nrow = B, ncol = length(quantiles))
-
+  att_boot_overall <- numeric(nboot)
+  qte_boot_overall <- matrix(0, nrow = nboot, ncol = length(quantiles))
   for (i in seq_along(cohort_results)) {
     cr <- cohort_results[[i]]
-    att_boot_overall <- att_boot_overall + weights[i] * cr$att_boot[seq_len(B)]
-    if (!is.null(cr$qte_boot_mat) && nrow(cr$qte_boot_mat) >= B) {
-      qte_boot_overall <- qte_boot_overall + weights[i] * cr$qte_boot_mat[seq_len(B), , drop = FALSE]
-    }
+    stopifnot(length(cr$att_boot) == nboot, nrow(cr$qte_boot_mat) == nboot)
+    att_boot_overall <- att_boot_overall + weights[i] * cr$att_boot
+    qte_boot_overall <- qte_boot_overall + weights[i] * cr$qte_boot_mat
   }
+  valid <- is.finite(att_boot_overall) & apply(is.finite(qte_boot_overall), 1, all)
+  if (!any(valid)) stop("No joint bootstrap replicate succeeded in every fitted cohort.")
+  att_boot_overall <- att_boot_overall[valid]
+  qte_boot_overall <- qte_boot_overall[valid, , drop = FALSE]
 
   se_overall <- stats::sd(att_boot_overall, na.rm = TRUE)
   ci_overall <- stats::quantile(att_boot_overall, probs = c(0.025, 0.975), na.rm = TRUE)

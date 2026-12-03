@@ -105,3 +105,12 @@ test_that("endid_staggered errors with no never-treated and never_treated contro
                      rolling = "demean", control_group = "never_treated",
                      num_epochs = 1, nboot = 1))
 })
+
+test_that("pooled inference uses only common successful draws", {
+  cohort <- function(draw) list(n_treated=1, att=0, att_boot=draw, qte_boot_mat=matrix(draw))
+  a <- c(1, NA, 5, 9)
+  b <- c(1, 3, NA, 9)
+  fit <- aggregate_cohorts(list(cohort(a),cohort(b)),.5,4)
+  expect_equal(fit$att_overall$se, sd(c(1,9)))
+  expect_equal(fit$qte$se, sd(c(1,9)))
+})

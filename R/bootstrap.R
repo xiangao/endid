@@ -7,6 +7,7 @@
 #' @param Y Numeric vector of residualized outcomes.
 #' @param D Binary treatment indicator.
 #' @param controls Matrix of controls or NULL.
+#' @param indices Optional list of cross-section row indices for each joint panel draw.
 #' @param nboot Number of bootstrap replications (default: 200).
 #' @param quantiles Quantiles for QTE (default: seq(0.1, 0.9, 0.1)).
 #' @param nsample Monte Carlo samples for engression predict (default: 500).
@@ -24,13 +25,13 @@ bootstrap_endid <- function(Y, D, controls = NULL,
                             noise_dim = 5, hidden_dim = 100,
                             num_layer = 3, num_epochs = 1000,
                             lr = 1e-3, silent = TRUE,
-                            num_cores = 1) {
+                            num_cores = 1, indices = NULL) {
 
   n <- length(Y)
 
   # Define the work for a single bootstrap replicate
   boot_fun <- function(b) {
-    idx <- sample.int(n, n, replace = TRUE)
+    idx <- if (is.null(indices)) sample.int(n, n, replace = TRUE) else indices[[b]]
     Y_b <- Y[idx]
     D_b <- D[idx]
     ctrl_b <- if (!is.null(controls)) controls[idx, , drop = FALSE] else NULL
@@ -68,7 +69,7 @@ bootstrap_endid <- function(Y, D, controls = NULL,
   qte_boot_mat <- do.call(rbind, qte_list)
 
   # Remove failed replicates
-  valid <- !is.na(att_boot)
+  valid <- is.finite(att_boot) & apply(is.finite(qte_boot_mat), 1, all)
   if (sum(valid) == 0) stop("All bootstrap replicates failed.")
 
   att_valid <- att_boot[valid]
@@ -85,13 +86,13 @@ bootstrap_endid <- function(Y, D, controls = NULL,
     se = se_att,
     ci_lower = unname(ci_att[1]),
     ci_upper = unname(ci_att[2]),
-    att_boot = att_valid,
+    att_boot = if (is.null(indices)) att_valid else att_boot,
     att_mean = mean(att_valid, na.rm = TRUE),
     qte_se = qte_se,
     qte_ci_lo = qte_ci_lo,
     qte_ci_hi = qte_ci_hi,
     qte_mean = colMeans(qte_valid, na.rm = TRUE),
-    qte_boot_mat = qte_valid
+    qte_boot_mat = if (is.null(indices)) qte_valid else qte_boot_mat
   )
 }
 
