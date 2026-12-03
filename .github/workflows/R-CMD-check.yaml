@@ -24,6 +24,12 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
+      - name: Install the torch runtime for engression
+        env:
+          CUDA: cpu
+        run: |
+          Rscript -e 'torch::install_torch()'
+          Rscript -e 'stopifnot(torch::torch_is_installed())'
       - uses: r-lib/actions/check-r-package@v2
         with:
           args: 'c("--no-manual", "--as-cran")'
