@@ -22,7 +22,8 @@ bootstrap_endid(
   num_epochs = 1000,
   lr = 0.001,
   silent = TRUE,
-  num_cores = 1
+  num_cores = 1,
+  indices = NULL
 )
 ```
 
@@ -63,6 +64,10 @@ bootstrap_endid(
 - num_cores:
 
   Number of cores for parallel execution (default: 1).
+
+- indices:
+
+  Optional list of cross-section row indices for each joint panel draw.
 
 ## Value
 
