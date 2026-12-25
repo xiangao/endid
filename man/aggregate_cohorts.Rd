@@ -17,7 +17,9 @@ aggregate_cohorts(cohort_results, quantiles, nboot)
 List with att_overall and qte.
 }
 \description{
-Computes weighted average ATT and QTE across cohorts using n_treated weights.
-Pools bootstrap vectors for proper inference.
+Say the first cohort has 20 treated and the second has 80. For the ATT we
+would give the second cohort four times as much weight. We use the same
+n_treated weights for the QTE and combine the bootstrap vectors for
+inference.
 }
 \keyword{internal}

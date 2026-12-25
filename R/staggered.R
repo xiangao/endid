@@ -1,7 +1,8 @@
 #' Staggered adoption DiD via engression
 #'
-#' Estimates cohort-specific ATT and QTE for staggered treatment designs,
-#' then aggregates across cohorts following Callaway & Sant'Anna (2021).
+#' Say some units start in 2010 and others in 2012. We estimate the ATT and QTE
+#' separately for each starting date and then aggregate as in Callaway &
+#' Sant'Anna (2021).
 #'
 #' @param data Long-format panel data frame.
 #' @param y,ivar,tvar,gvar Column names (character).
@@ -209,8 +210,10 @@ endid_staggered <- function(data, y, ivar, tvar, gvar,
 
 #' Aggregate cohort-level results
 #'
-#' Computes weighted average ATT and QTE across cohorts using n_treated weights.
-#' Pools bootstrap vectors for proper inference.
+#' Say the first cohort has 20 treated and the second has 80. For the ATT we
+#' would give the second cohort four times as much weight. We use the same
+#' n_treated weights for the QTE and combine the bootstrap vectors for
+#' inference.
 #'
 #' @param cohort_results List of per-cohort result lists.
 #' @param quantiles Numeric vector of quantiles.

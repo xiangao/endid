@@ -5,7 +5,7 @@
 \alias{endid-package}
 \title{endid: Engression-Based Distributional Difference-in-Differences}
 \description{
-Combines Lee & Wooldridge (2025) panel DiD transformations with engression distributional regression to produce quantile treatment effects (QTE), conditional average treatment effects (CATE), and counterfactual distributions. Implements unit-specific residualization and uses engression for nonlinear distributional estimation. Supports both common-timing and staggered adoption designs with bootstrap inference.
+Suppose we want to know whether the policy raises the lower end of the distribution more than the upper end. We can’t tell from the average effect. In endid we first use each unit’s own history to transform the panel as in Lee & Wooldridge (2025). We then fit the conditional distribution by engression allowing for nonlinearity. We can compare quantiles (QTE), conditional means (CATE) or the whole counterfactual distributions. We bootstrap in both cases, a common treatment date and staggered adoption.
 }
 \seealso{
 Useful links:

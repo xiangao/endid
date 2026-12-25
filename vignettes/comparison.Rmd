@@ -30,10 +30,9 @@ cross section.
 
 ## A Simulation Comparison
 
-We simulate a panel where the treatment has a **location-scale** effect: it shifts
-both the mean and the spread of the outcome distribution. This creates quantile treatment
-effects (QTEs) that vary across the distribution — small or even negative at lower quantiles,
-and large at upper quantiles.
+Suppose we increase both the mean and the dispersion when we treat a unit in the panel. How
+much does the tenth percentile go up? With this **location-scale** change we can get a small
+or even negative QTE there and a large positive one at the upper end.
 
 The true QTE at quantile $\tau$ is:
 $$\text{QTE}(\tau) = \delta + (\sigma_1 - \sigma_0) \cdot \Phi^{-1}(\tau)$$

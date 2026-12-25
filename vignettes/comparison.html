@@ -387,11 +387,7 @@ collapse the panel into a cross-section for estimation.</p>
 </div>
 <div id="a-simulation-comparison" class="section level2">
 <h2>A Simulation Comparison</h2>
-<p>We’ll simulate a panel where the treatment has a
-<strong>location-scale</strong> effect: it shifts both the mean and the
-spread of the outcome distribution. This creates quantile treatment
-effects (QTEs) that vary across the distribution — small or even
-negative at lower quantiles, and large at upper quantiles.</p>
+<p>Suppose we increase both the mean and the dispersion when we treat a unit in the panel. How much does the tenth percentile go up? With this <strong>location-scale</strong> change we can get a small or even negative QTE there and a large positive one at the upper end.</p>
 <p>The true QTE at quantile <span class="math inline">\(\tau\)</span>
 is: <span class="math display">\[\text{QTE}(\tau) = \delta + (\sigma_1 -
 \sigma_0) \cdot \Phi^{-1}(\tau)\]</span> where <span class="math inline">\(\delta = 0.5\)</span> is the location shift, <span class="math inline">\(\sigma_0 = 0.5\)</span> and <span class="math inline">\(\sigma_1 = 1.5\)</span>, so <span class="math inline">\(\text{QTE}(\tau) = 0.5 + \Phi^{-1}(\tau)\)</span>.

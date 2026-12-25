@@ -15,6 +15,7 @@
 A \code{ggplot} object (invisibly).
 }
 \description{
-Produces a quantile treatment effect plot with confidence intervals
-and an ATT reference line.
+To see whether we get about the same effect at the bottom and the top I plot
+the QTEs with their confidence intervals. I put in a horizontal line at the
+ATT for comparison.
 }

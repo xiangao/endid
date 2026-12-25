@@ -46,7 +46,8 @@ List with: model (engression object), att (scalar), qte (data.frame),
 samples_treated (numeric vector), samples_control (numeric vector).
 }
 \description{
-Core estimation function. Fits engression on Y ~ (D, controls) and computes
-ATT and QTE by comparing predictions under D=1 vs D=0.
+We fit engression with D and the controls as predictors of Y. What would we
+predict for the same controls if we changed D from 0 to 1? We use both
+predictions to calculate the ATT and QTE.
 }
 \keyword{internal}

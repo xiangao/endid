@@ -85,10 +85,10 @@ designs. Units with value 0, NA, or Inf are never-treated.}
 An object of class \code{"endid"}.
 }
 \description{
-Estimates distributional treatment effects by combining Lee & Wooldridge
-(2025) panel DiD transformations with engression distributional regression.
-Produces ATT, quantile treatment effects (QTE), and counterfactual
-distributions.
+Suppose we want the effect at the median as well as the ATT. After applying
+the panel DiD transformations of Lee & Wooldridge (2025) we use engression to
+estimate the counterfactual distributions. We can now compare quantiles to
+get the QTE.
 }
 \examples{
 \donttest{

@@ -48,8 +48,9 @@ List with: se, ci_lower, ci_upper, att_boot, att_mean,
 qte_se, qte_ci_lo, qte_ci_hi, qte_mean, qte_boot_mat.
 }
 \description{
-Resamples units (with replacement) from the cross-section, refits engression,
-and computes ATT and QTE on each replicate. Returns SEs and percentile CIs.
-Supports parallel execution via mclapply on Unix-like systems.
+We draw units from the cross section with replacement. Each time we refit
+engression and get an ATT and a QTE. We use the draws to get standard errors
+and percentile intervals. On Unix-like systems we can run the draws in
+parallel with mclapply.
 }
 \keyword{internal}

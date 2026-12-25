@@ -40,7 +40,8 @@ endid_staggered(
 An \code{endid} object with \code{design = "staggered"}.
 }
 \description{
-Estimates cohort-specific ATT and QTE for staggered treatment designs,
-then aggregates across cohorts following Callaway & Sant'Anna (2021).
+Say some units start in 2010 and others in 2012. We estimate the ATT and QTE
+separately for each starting date and then aggregate as in Callaway &
+Sant'Anna (2021).
 }
 \keyword{internal}
