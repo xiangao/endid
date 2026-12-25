@@ -1,9 +1,9 @@
 # Engression-Based Distributional Difference-in-Differences
 
-Estimates distributional treatment effects by combining Lee & Wooldridge
-(2025) panel DiD transformations with engression distributional
-regression. Produces ATT, quantile treatment effects (QTE), and
-counterfactual distributions.
+Suppose we want the effect at the median as well as the ATT. After
+applying the panel DiD transformations of Lee & Wooldridge (2025) we use
+engression to estimate the counterfactual distributions. We can now
+compare quantiles to get the QTE.
 
 ## Usage
 

@@ -48,10 +48,11 @@ plot(result)
 
 ### Staggered adoption design
 
-The bootstrap resamples units within adoption cohorts, including the
-never-treated group. Each replicate uses the same copies of a shared
-control in every eligible comparison. Aggregate inference uses
-replicates that succeeded in all fitted cohorts.
+Suppose we use a county as a control for two cohorts. If we draw it
+twice in a bootstrap sample we use it twice in both comparisons. We draw
+counties within each adoption cohort and within the never-treated group.
+We average across cohorts only for draws that worked for all the fitted
+cohorts.
 
 ``` r
 
